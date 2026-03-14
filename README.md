@@ -46,7 +46,6 @@ The following environment variables may be configured:
 - `VITE_APP_URL`: The hosted URL (auto-injected in production)
 - Other variables as needed for API integration
 
-
 ### Production Build
 
 ```bash
