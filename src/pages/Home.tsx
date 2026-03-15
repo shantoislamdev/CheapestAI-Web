@@ -31,6 +31,18 @@ const FREE_MODELS = [
   { name: "NVIDIA Nemotron 3 Super", type: "High-Performance" }
 ];
 
+const HERO_HIGHLIGHTS = [
+  { label: "Active models", value: "15+" },
+  { label: "Avg savings", value: "50%" },
+  { label: "SDK change", value: "1 line" }
+];
+
+const HERO_STRIP = [
+  { name: "Qwen3 Max", rate: "$0.60 / $1.20", delta: "-50%" },
+  { name: "Kimi K2.5", rate: "$0.40 / $0.80", delta: "-50%" },
+  { name: "Sonar Reasoning", rate: "$0.65 / $1.30", delta: "-35%" }
+];
+
 export default function Home() {
   const [copied, setCopied] = useState(false);
 
@@ -57,33 +69,82 @@ const response = await client.chat.completions.create({
         <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-4xl"
-          >
-            <h1 className="font-mono text-4xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-6 md:mb-8">
-              FLAGSHIP AI MODELS <br />
-              <span className="text-accent text-glow">
-                AT 50% THE COST
-              </span>
-            </h1>
-            
-            <p className="text-lg md:text-2xl text-text-muted max-w-2xl mb-8 md:mb-10 leading-relaxed font-sans">
-              Access 15+ Flagship AI models including Qwen, GLM, Kimi, Deepseek and Perplexity at up to <strong className="text-accent font-mono font-normal">50% lower</strong> than official rates.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
-              <button className="bg-primary text-primary-text px-6 py-3 md:px-8 md:py-4 text-base md:text-lg font-mono font-bold rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2 group w-full sm:w-auto">
-                Start Building
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
-              <Link to="/docs" className="border border-border bg-transparent px-6 py-3 md:px-8 md:py-4 text-base md:text-lg font-mono font-bold rounded-full hover:bg-surface transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
-                View Documentation
-              </Link>
-            </div>
-          </motion.div>
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.72fr)] gap-10 lg:gap-12 items-start">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="max-w-4xl"
+            >
+              <h1 className="font-mono text-4xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-6 md:mb-8">
+                FLAGSHIP AI MODELS <br />
+                <span className="text-accent text-glow">
+                  AT 50% THE COST
+                </span>
+              </h1>
+              
+              <p className="text-lg md:text-2xl text-text-muted max-w-2xl mb-8 md:mb-10 leading-relaxed font-sans">
+                Access 15+ Flagship AI models including Qwen, GLM, Kimi, Deepseek and Perplexity at up to <strong className="text-accent font-mono font-normal">50% lower</strong> than official rates.
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
+                <button className="bg-primary text-primary-text px-6 py-3 md:px-8 md:py-4 text-base md:text-lg font-mono font-bold rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2 group w-full sm:w-auto">
+                  Start Building
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </button>
+                <Link to="/docs" className="border border-border bg-transparent px-6 py-3 md:px-8 md:py-4 text-base md:text-lg font-mono font-bold rounded-full hover:bg-surface transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
+                  View Documentation
+                </Link>
+              </div>
+            </motion.div>
+
+            <motion.aside
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.55, delay: 0.1 }}
+              className="hero-panel border border-border/80 bg-surface/70 rounded-[2rem] p-4 md:p-5 lg:mt-8"
+            >
+              <div className="hero-panel__glow" />
+              <div className="relative z-10">
+                <div className="flex items-center justify-between mb-6">
+                  <div>
+                    <p className="text-[0.65rem] uppercase tracking-[0.24em] text-text-muted font-mono mb-2">Quick Snapshot</p>
+                    <h2 className="font-mono text-lg md:text-xl text-text-main">Why teams switch</h2>
+                  </div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-accent shadow-[0_0_14px_rgba(201,167,108,0.55)]" />
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 mb-4">
+                  {HERO_HIGHLIGHTS.map((item) => (
+                    <div key={item.label} className="rounded-2xl border border-border/70 bg-background/45 px-3 py-3">
+                      <div className="font-mono text-lg md:text-xl text-text-main">{item.value}</div>
+                      <div className="text-[0.65rem] uppercase tracking-[0.18em] text-text-muted mt-2">{item.label}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="rounded-[1.5rem] border border-border/70 bg-background/55 overflow-hidden">
+                  <div className="flex items-center justify-between px-4 py-3 border-b border-border/70">
+                    <span className="text-[0.68rem] uppercase tracking-[0.22em] text-text-muted font-mono">Example rates</span>
+                    <span className="text-[0.68rem] uppercase tracking-[0.18em] text-accent font-mono">Live pricing</span>
+                  </div>
+                  <div className="divide-y divide-border/70">
+                    {HERO_STRIP.map((item) => (
+                      <div key={item.name} className="flex items-center justify-between gap-4 px-4 py-3">
+                        <div>
+                          <div className="font-mono text-sm text-text-main">{item.name}</div>
+                          <div className="text-xs text-text-muted mt-1">{item.rate}</div>
+                        </div>
+                        <span className="inline-flex items-center rounded-full border border-accent/20 bg-accent/10 px-2.5 py-1 font-mono text-xs text-accent">
+                          {item.delta}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.aside>
+          </div>
         </div>
       </section>
 
