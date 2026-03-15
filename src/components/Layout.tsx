@@ -6,7 +6,7 @@ export default function Layout() {
     <div className="min-h-screen bg-background text-text-main font-sans selection:bg-accent selection:text-background flex flex-col">
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 h-14 md:h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link to="/" className="font-mono font-bold text-xl md:text-2xl tracking-tight hover:text-accent transition-colors">Cheapest AI</Link>
           </div>
@@ -26,7 +26,7 @@ export default function Layout() {
         </div>
       </nav>
 
-      <main className="flex-1 pt-16 md:pt-20">
+      <main className="flex-1 pt-14 md:pt-16">
         <Outlet />
       </main>
 

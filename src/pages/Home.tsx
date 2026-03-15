@@ -53,7 +53,7 @@ const response = await client.chat.completions.create({
   return (
     <>
       {/* Hero Section */}
-      <section className="relative pt-12 pb-16 md:pt-36 md:pb-32 overflow-hidden">
+      <section className="relative pt-8 pb-16 md:pt-24 md:pb-32 overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
