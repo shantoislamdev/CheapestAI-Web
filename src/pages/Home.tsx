@@ -52,14 +52,14 @@ const response = await client.chat.completions.create({
               className="max-w-4xl"
             >
               <h1 className="font-mono text-4xl md:text-6xl font-bold tracking-tight leading-[1.1] mb-6 md:mb-8">
-                FLAGSHIP AI MODELS <br />
+                FLAGSHIP MODELS <br />
                 <span className="text-accent text-glow">
-                  AT 50% THE COST
+                  UP TO 50% LOWER RATES
                 </span>
               </h1>
               
               <p className="text-lg md:text-xl text-text-muted max-w-2xl mb-8 md:mb-10 leading-relaxed font-sans">
-                Access 15+ Flagship AI models including Qwen, GLM, Kimi, Deepseek and Perplexity at up to <strong className="text-accent font-mono font-normal">50% lower</strong> than official rates.
+                Access 15+ models including Qwen, GLM, Kimi, DeepSeek, and Perplexity with pricing up to <strong className="text-accent font-mono font-normal">50% lower</strong> than published rates.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-3 md:gap-3.5">
@@ -81,12 +81,11 @@ const response = await client.chat.completions.create({
             >
               <div className="hero-panel__glow" />
               <div className="relative z-10">
-                <div className="flex items-center justify-between mb-6">
+                <div className="flex items-start justify-between mb-6 relative">
                   <div>
                     <p className="text-[0.65rem] uppercase tracking-[0.24em] text-text-muted font-mono mb-2">Quick Snapshot</p>
-                    <h2 className="font-mono text-lg md:text-xl text-text-main">Why teams switch</h2>
                   </div>
-                  <div className="w-2.5 h-2.5 rounded-full bg-accent shadow-[0_0_14px_rgba(201,167,108,0.55)]" />
+                  <div className="absolute -top-1 right-0 w-2.5 h-2.5 rounded-full bg-accent shadow-[0_0_14px_rgba(201,167,108,0.55)]" />
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 mb-4">
@@ -139,8 +138,8 @@ const response = await client.chat.completions.create({
       <section className="py-16 md:py-24 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="mb-8 md:mb-10">
-            <h2 className="font-mono text-2xl md:text-3xl font-bold mb-2">Platform Advantages</h2>
-            <p className="text-text-muted text-sm font-sans">Why developers choose Cheapest AI for their infrastructure</p>
+            <h2 className="font-mono text-2xl md:text-3xl font-bold mb-2">Core Advantages</h2>
+            <p className="text-text-muted text-sm font-sans">Reasons teams use Cheapest AI in production</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
@@ -156,9 +155,9 @@ const response = await client.chat.completions.create({
                   <Zap className="w-5 h-5 text-accent" />
                 </div>
               </div>
-              <h3 className="font-mono text-3xl md:text-4xl font-bold text-text-main mb-2 md:mb-3">50% Less</h3>
+              <h3 className="font-mono text-3xl md:text-4xl font-bold text-text-main mb-2 md:mb-3">Up to 50% less</h3>
               <p className="text-sm text-text-muted font-sans leading-relaxed">
-                We aggregate volume to offer prices up to 50% lower than official provider rates. Same models, fraction of the cost.
+                Volume pricing lets us pass through discounts. Same models, lower per-token rates.
               </p>
             </motion.div>
 
@@ -208,7 +207,7 @@ const response = await client.chat.completions.create({
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-10 gap-4 md:gap-6">
             <div>
-              <h2 className="font-mono text-2xl md:text-3xl font-bold mb-2">Radical Pricing</h2>
+            <h2 className="font-mono text-2xl md:text-3xl font-bold mb-2">Transparent Pricing</h2>
               <p className="text-text-muted text-sm font-sans">
                 Compare our rates per 1M tokens (input / output).
               </p>
@@ -273,9 +272,9 @@ const response = await client.chat.completions.create({
       <section className="py-16 md:py-24 border-b border-border relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
           <div className="mb-8 md:mb-10">
-            <h2 className="font-mono text-2xl md:text-3xl font-bold mb-2">Zero Cost. Full Power.</h2>
+            <h2 className="font-mono text-2xl md:text-3xl font-bold mb-2">Free To Try</h2>
             <p className="text-text-muted text-sm font-sans">
-              Test models in our playground for free. Use them via API at absolutely no cost.
+              Test models in our playground for free. Use free-tier models at $0 via API.
             </p>
           </div>
 
@@ -310,14 +309,14 @@ const response = await client.chat.completions.create({
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
             <div>
-              <h2 className="font-mono text-2xl md:text-3xl font-bold mb-2">Two Lines of Code</h2>
+              <h2 className="font-mono text-2xl md:text-3xl font-bold mb-2">SDK-Compatible Setup</h2>
               <p className="text-text-muted text-sm font-sans mb-6 md:mb-8">
                 Cheapest AI provides a fully OpenAI-compatible endpoint. You don't need to learn a new SDK or rewrite your application logic.
               </p>
               
               <ul className="space-y-3 md:space-y-4 mb-6 md:mb-8">
                 {[
-                  "100% OpenAI API compatibility",
+                  "OpenAI API compatible",
                   "Streaming support out of the box",
                   "Function calling & JSON mode supported",
                   "Unified billing across all 15+ models"
