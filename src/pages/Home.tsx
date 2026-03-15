@@ -10,37 +10,12 @@ import {
   ArrowRight,
   Cpu
 } from 'lucide-react';
-
-const MODELS = [
-  "Qwen3 Max", "GLM 5", "Qwen Coder Plus 1M", "Kimi K2.5", 
-  "Perplexity Sonar Reasoning", "DeepSeek V3.2", "MiniMax M2.5", 
-  "NVIDIA Nemotron 3 Super", "Qwen3 VL Plus", "GPT-5 Mini"
-];
-
-const PRICING_DATA = [
-  { model: "DeepSeek V3.2", official: { in: "$0.14", out: "$0.28" }, ours: { in: "$0.07", out: "$0.14" }, savings: "50%" },
-  { model: "Qwen3 Max", official: { in: "$1.20", out: "$2.40" }, ours: { in: "$0.60", out: "$1.20" }, savings: "50%" },
-  { model: "Perplexity Sonar Reasoning", official: { in: "$1.00", out: "$2.00" }, ours: { in: "$0.65", out: "$1.30" }, savings: "35%" },
-  { model: "Kimi K2.5", official: { in: "$0.80", out: "$1.60" }, ours: { in: "$0.40", out: "$0.80" }, savings: "50%" },
-  { model: "Qwen Coder Plus 1M", official: { in: "$2.00", out: "$4.00" }, ours: { in: "$1.10", out: "$2.20" }, savings: "45%" },
-];
-
-const FREE_MODELS = [
-  { name: "MiniMax M2.5", type: "General Purpose" },
-  { name: "GLM 5", type: "Advanced Reasoning" },
-  { name: "NVIDIA Nemotron 3 Super", type: "High-Performance" }
-];
+import { freeModels, heroStripModels, marqueeModels, pricingModels, siteStats } from '../data/models';
 
 const HERO_HIGHLIGHTS = [
-  { label: "Active models", value: "15+" },
-  { label: "Avg savings", value: "50%" },
-  { label: "SDK change", value: "1 line" }
-];
-
-const HERO_STRIP = [
-  { name: "Qwen3 Max", rate: "$0.60 / $1.20", delta: "-50%" },
-  { name: "Kimi K2.5", rate: "$0.40 / $0.80", delta: "-50%" },
-  { name: "Sonar Reasoning", rate: "$0.65 / $1.30", delta: "-35%" }
+  { label: "Active models", value: siteStats.activeModels },
+  { label: "Avg savings", value: siteStats.avgSavings },
+  { label: "SDK change", value: siteStats.sdkChange }
 ];
 
 export default function Home() {
@@ -69,30 +44,30 @@ const response = await client.chat.completions.create({
         <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.72fr)] gap-10 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(340px,0.78fr)] gap-10 lg:gap-10 items-start">
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               className="max-w-4xl"
             >
-              <h1 className="font-mono text-4xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-6 md:mb-8">
+              <h1 className="font-mono text-4xl md:text-6xl font-bold tracking-tight leading-[1.1] mb-6 md:mb-8">
                 FLAGSHIP AI MODELS <br />
                 <span className="text-accent text-glow">
                   AT 50% THE COST
                 </span>
               </h1>
               
-              <p className="text-lg md:text-2xl text-text-muted max-w-2xl mb-8 md:mb-10 leading-relaxed font-sans">
+              <p className="text-lg md:text-xl text-text-muted max-w-2xl mb-8 md:mb-10 leading-relaxed font-sans">
                 Access 15+ Flagship AI models including Qwen, GLM, Kimi, Deepseek and Perplexity at up to <strong className="text-accent font-mono font-normal">50% lower</strong> than official rates.
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
-                <button className="bg-primary text-primary-text px-6 py-3 md:px-8 md:py-4 text-base md:text-lg font-mono font-bold rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2 group w-full sm:w-auto">
+              <div className="flex flex-col sm:flex-row gap-3 md:gap-3.5">
+                <button className="bg-primary text-primary-text px-6 py-3 md:px-7 md:py-3 text-base md:text-[0.95rem] font-mono font-bold rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2 group w-full sm:w-auto">
                   Start Building
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
-                <Link to="/docs" className="border border-border bg-transparent px-6 py-3 md:px-8 md:py-4 text-base md:text-lg font-mono font-bold rounded-full hover:bg-surface transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
+                <Link to="/docs" className="border border-border bg-transparent px-6 py-3 md:px-7 md:py-3 text-base md:text-[0.95rem] font-mono font-bold rounded-full hover:bg-surface transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
                   View Documentation
                 </Link>
               </div>
@@ -102,7 +77,7 @@ const response = await client.chat.completions.create({
               initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.55, delay: 0.1 }}
-              className="hero-panel border border-border/80 bg-surface/70 rounded-[2rem] p-4 md:p-5 lg:mt-8"
+              className="hero-panel border border-border/80 bg-surface/70 rounded-[2rem] p-4 md:p-5 self-start"
             >
               <div className="hero-panel__glow" />
               <div className="relative z-10">
@@ -129,7 +104,7 @@ const response = await client.chat.completions.create({
                     <span className="text-[0.68rem] uppercase tracking-[0.18em] text-accent font-mono">Live pricing</span>
                   </div>
                   <div className="divide-y divide-border/70">
-                    {HERO_STRIP.map((item) => (
+                    {heroStripModels.map((item) => (
                       <div key={item.name} className="flex items-center justify-between gap-4 px-4 py-3">
                         <div>
                           <div className="font-mono text-sm text-text-main">{item.name}</div>
@@ -151,9 +126,9 @@ const response = await client.chat.completions.create({
       {/* Marquee Section */}
       <section className="border-y border-border bg-surface overflow-hidden py-4">
         <div className="animate-marquee flex gap-8 items-center">
-          {[...MODELS, ...MODELS].map((model, i) => (
+          {[...marqueeModels, ...marqueeModels].map((model, i) => (
             <div key={i} className="flex items-center gap-8 shrink-0">
-              <span className="font-mono text-sm text-text-muted uppercase tracking-wider">{model}</span>
+              <span className="font-mono text-sm text-text-muted uppercase tracking-wider">{model.name}</span>
               <span className="text-accent/30">/</span>
             </div>
           ))}
@@ -252,9 +227,9 @@ const response = await client.chat.completions.create({
                 <div className="text-right">Savings</div>
               </div>
               
-              {PRICING_DATA.map((item, i) => (
+              {pricingModels.map((item, i) => (
                 <motion.div 
-                  key={i}
+                  key={item.id}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
@@ -263,7 +238,7 @@ const response = await client.chat.completions.create({
                 >
                   <div className="data-cell font-mono font-bold border-b md:border-b-0 border-border/50 md:border-transparent">
                     <Cpu className="w-4 h-4 mr-3 text-text-muted hidden md:block" />
-                    {item.model}
+                    {item.name}
                   </div>
                   <div className="data-cell font-mono text-sm text-text-muted border-b md:border-b-0 border-border/50 md:border-transparent justify-between md:justify-start">
                     <span className="md:hidden text-xs uppercase tracking-wider">Official:</span>
@@ -305,9 +280,9 @@ const response = await client.chat.completions.create({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-            {FREE_MODELS.map((model, i) => (
+            {freeModels.map((model, i) => (
               <motion.div 
-                key={i}
+                key={model.id}
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}

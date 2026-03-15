@@ -1,9 +1,18 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Copy, CheckCircle2, Terminal, Code2 } from 'lucide-react';
+import { Copy, CheckCircle2 } from 'lucide-react';
+import { docsModelResponse } from '../data/models';
 
 export default function Docs() {
   const [copiedStates, setCopiedStates] = useState<Record<string, boolean>>({});
+  const modelResponseExample = JSON.stringify(
+    {
+      object: 'list',
+      data: docsModelResponse,
+    },
+    null,
+    2,
+  );
 
   const copyToClipboard = (text: string, id: string) => {
     navigator.clipboard.writeText(text);
@@ -356,29 +365,7 @@ for await (const model of list) {
             <CodeBlock 
               id="response-models"
               language="json"
-              code={`{
-  "object": "list",
-  "data": [
-    {
-      "id": "deepseek-v3.2",
-      "object": "model",
-      "created": 1686935002,
-      "owned_by": "deepseek"
-    },
-    {
-      "id": "qwen3-max",
-      "object": "model",
-      "created": 1692901427,
-      "owned_by": "alibaba"
-    },
-    {
-      "id": "kimi-k2.5",
-      "object": "model",
-      "created": 1698740507,
-      "owned_by": "moonshot"
-    }
-  ]
-}`}
+              code={modelResponseExample}
             />
           </section>
         </motion.div>
