@@ -15,12 +15,18 @@ export default function Layout() {
               Documentation
             </Link>
             <div className="flex items-center gap-2 md:gap-3">
-              <button className="text-xs md:text-sm font-mono text-text-main border border-border px-3 py-1.5 md:px-5 md:py-2.5 rounded-full hover:bg-surface transition-colors">
+              <a
+                href="https://gateway.shantoislam.dev/"
+                className="text-xs md:text-sm font-mono text-text-main border border-border px-3 py-1.5 md:px-5 md:py-2.5 rounded-full hover:bg-surface transition-colors"
+              >
                 Log in
-              </button>
-              <button className="bg-primary text-primary-text px-3 py-1.5 md:px-5 md:py-2.5 text-xs md:text-sm font-mono font-bold rounded-full hover:opacity-90 transition-opacity">
+              </a>
+              <a
+                href="https://gateway.shantoislam.dev/"
+                className="bg-primary text-primary-text px-3 py-1.5 md:px-5 md:py-2.5 text-xs md:text-sm font-mono font-bold rounded-full hover:opacity-90 transition-opacity"
+              >
                 Get API Key
-              </button>
+              </a>
             </div>
           </div>
         </div>

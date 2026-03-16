@@ -63,10 +63,13 @@ const response = await client.chat.completions.create({
               </p>
               
               <div className="flex flex-col sm:flex-row gap-3 md:gap-3.5">
-                <button className="bg-primary text-primary-text px-6 py-3 md:px-7 md:py-3 text-base md:text-[0.95rem] font-mono font-bold rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2 group w-full sm:w-auto">
+                <a
+                  href="https://gateway.shantoislam.dev/"
+                  className="bg-primary text-primary-text px-6 py-3 md:px-7 md:py-3 text-base md:text-[0.95rem] font-mono font-bold rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2 group w-full sm:w-auto"
+                >
                   Start Building
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </a>
                 <Link to="/docs" className="border border-border bg-transparent px-6 py-3 md:px-7 md:py-3 text-base md:text-[0.95rem] font-mono font-bold rounded-full hover:bg-surface transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
                   View Documentation
                 </Link>
@@ -77,7 +80,7 @@ const response = await client.chat.completions.create({
               initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.55, delay: 0.1 }}
-              className="hero-panel border border-border/80 bg-surface/70 rounded-[2rem] p-4 md:p-5 self-start"
+              className="hero-panel hidden lg:block border border-border/80 bg-surface/70 rounded-[2rem] p-4 md:p-5 self-start"
             >
               <div className="hero-panel__glow" />
               <div className="relative z-10">
@@ -135,7 +138,7 @@ const response = await client.chat.completions.create({
       </section>
 
       {/* Value Props */}
-      <section className="py-16 md:py-24 border-b border-border">
+      <section className="hidden lg:block py-16 md:py-24 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="mb-8 md:mb-10">
             <h2 className="font-mono text-2xl md:text-3xl font-bold mb-2">Core Advantages</h2>
@@ -205,15 +208,20 @@ const response = await client.chat.completions.create({
       {/* Pricing Data Grid */}
       <section id="pricing" className="py-16 md:py-24 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-10 gap-4 md:gap-6">
-            <div>
+          <div className="flex flex-row justify-between items-center mb-8 md:mb-10 gap-3">
+            <div className="min-w-0">
             <h2 className="font-mono text-2xl md:text-3xl font-bold mb-2">Transparent Pricing</h2>
               <p className="text-text-muted text-sm font-sans">
                 Compare our rates per 1M tokens (input / output).
               </p>
             </div>
-            <div className="flex gap-2 w-full md:w-auto">
-               <button className="w-full md:w-auto px-4 py-2 md:px-6 md:py-2.5 rounded-full bg-primary text-primary-text text-sm font-mono font-bold hover:opacity-90 transition-opacity">View All</button>
+            <div className="flex gap-2 shrink-0">
+               <a
+                 href="https://gateway.shantoislam.dev/models"
+                 className="px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-border bg-transparent text-text-main text-xs md:text-sm font-mono font-bold hover:bg-surface transition-colors whitespace-nowrap"
+               >
+                 View All
+               </a>
             </div>
           </div>
 
