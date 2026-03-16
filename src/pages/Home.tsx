@@ -10,12 +10,12 @@ import {
   ArrowRight,
   Cpu
 } from 'lucide-react';
-import { freeModels, heroStripModels, marqueeModels, pricingModels, siteStats } from '../data/models';
+import { freeModels, heroStripModels, marqueeModels, pricingModels } from '../data/models';
 
 const HERO_HIGHLIGHTS = [
-  { label: "Active models", value: siteStats.activeModels },
-  { label: "Avg savings", value: siteStats.avgSavings },
-  { label: "SDK change", value: siteStats.sdkChange }
+  { label: "Active models", value: "15+" },
+  { label: "Avg savings", value: "50%" },
+  { label: "Compatible", value: "OpenAI" }
 ];
 
 export default function Home() {

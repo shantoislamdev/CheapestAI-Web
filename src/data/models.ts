@@ -18,14 +18,10 @@ type RawModel = {
     inputPer1M: number;
     outputPer1M: number;
   };
+  marqueeName?: string;
 };
 
 type RawModelsData = {
-  stats: {
-    activeModels: string;
-    avgSavings: string;
-    sdkChange: string;
-  };
   models: RawModel[];
 };
 
@@ -33,34 +29,58 @@ const data = modelsData as RawModelsData;
 
 const formatPrice = (value: number) => `$${value.toFixed(2)}`;
 
-const calculateSavings = (official: number, cheapest: number) => {
-  if (official <= 0) {
+const calculateSavings = (
+  officialInput: number,
+  cheapestInput: number,
+  officialOutput: number,
+  cheapestOutput: number,
+) => {
+  if (officialInput <= 0 || officialOutput <= 0) {
     return '0%';
   }
 
-  return `${Math.round(((official - cheapest) / official) * 100)}%`;
+  const inputSavings = (officialInput - cheapestInput) / officialInput;
+  const outputSavings = (officialOutput - cheapestOutput) / officialOutput;
+  const averageSavings = (inputSavings + outputSavings) / 2;
+  return `${Math.round(averageSavings * 100)}%`;
 };
 
-export const siteStats = data.stats;
 export const models = data.models;
 
-export const marqueeModels = models.filter((model) => model.marquee);
+export const marqueeModels = models
+  .filter((model) => model.marquee)
+  .map((model) => ({
+    ...model,
+    name: model.marqueeName ?? model.name,
+  }));
 
 export const pricingModels = models
   .filter((model) => model.pricingTable && model.officialPricing && model.cheapestPricing)
-  .map((model) => ({
-    id: model.id,
-    name: model.name,
-    official: {
-      in: formatPrice(model.officialPricing!.inputPer1M),
-      out: formatPrice(model.officialPricing!.outputPer1M),
-    },
-    ours: {
-      in: formatPrice(model.cheapestPricing!.inputPer1M),
-      out: formatPrice(model.cheapestPricing!.outputPer1M),
-    },
-    savings: calculateSavings(model.officialPricing!.inputPer1M, model.cheapestPricing!.inputPer1M),
-  }));
+  .map((model) => {
+    const savingsPercent =
+      ((model.officialPricing!.inputPer1M - model.cheapestPricing!.inputPer1M) /
+        model.officialPricing!.inputPer1M +
+        (model.officialPricing!.outputPer1M - model.cheapestPricing!.outputPer1M) /
+        model.officialPricing!.outputPer1M) /
+      2;
+
+    return {
+      id: model.id,
+      name: model.name,
+      official: {
+        in: formatPrice(model.officialPricing!.inputPer1M),
+        out: formatPrice(model.officialPricing!.outputPer1M),
+      },
+      ours: {
+        in: formatPrice(model.cheapestPricing!.inputPer1M),
+        out: formatPrice(model.cheapestPricing!.outputPer1M),
+      },
+      savings: `${Math.round(savingsPercent * 100)}%`,
+      savingsPercent,
+    };
+  })
+  .sort((a, b) => b.savingsPercent - a.savingsPercent)
+  .map(({ savingsPercent, ...model }) => model);
 
 export const heroStripModels = models
   .filter((model) => model.heroExample && model.cheapestPricing && model.officialPricing)
@@ -68,7 +88,12 @@ export const heroStripModels = models
     id: model.id,
     name: model.name === 'Perplexity Sonar Reasoning' ? 'Sonar Reasoning' : model.name,
     rate: `${formatPrice(model.cheapestPricing!.inputPer1M)} / ${formatPrice(model.cheapestPricing!.outputPer1M)}`,
-    delta: `-${calculateSavings(model.officialPricing!.inputPer1M, model.cheapestPricing!.inputPer1M)}`,
+    delta: `-${calculateSavings(
+      model.officialPricing!.inputPer1M,
+      model.cheapestPricing!.inputPer1M,
+      model.officialPricing!.outputPer1M,
+      model.cheapestPricing!.outputPer1M,
+    )}`,
   }));
 
 export const freeModels = models
